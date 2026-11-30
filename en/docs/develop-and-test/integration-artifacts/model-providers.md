@@ -389,12 +389,12 @@ Official website: [cohere.com](https://cohere.com/).
 
 The form opens with **Authentication** and **Model Type**, followed directly by the standard and provider-specific inline fields (Service URL defaulting to `https://api.cohere.com`, Maximum Tokens, Temperature, Safety Mode, Thinking, Strict Tools, HTTP Version, Timeout. No need to expand anything to see these):
 
-<!-- TODO: add Cohere Create Model Provider form screenshot — /img/genai/develop/components/model-providers/32-cohere-basic-v1.0.png (Create Model Provider form for Cohere showing Authentication, Model Type (default COMMAND_A_03_2025), Service URL (default https://api.cohere.com), Maximum Tokens (default 4096), Temperature (empty), Safety Mode (No Selection), Thinking (empty), Strict Tools (empty), and the start of HTTP Version.) -->
+<!-- TODO: add Cohere Create Model Provider form screenshot — /img/genai/develop/components/model-providers/32-cohere-basic-v1.0.png (Create Model Provider form for Cohere showing Authentication, Model Type (required, no default), Service URL (default https://api.cohere.com), Maximum Tokens (default 4096), Temperature (empty), Safety Mode (No Selection), Thinking (empty), Strict Tools (empty), and the start of HTTP Version.) -->
 
 | Field | Required | Default | Available values |
 |---|---|---|---|
 | **Authentication** | Yes | - | Cohere API key. Get one from the [Cohere dashboard](https://dashboard.cohere.com/api-keys). Can be empty only when **Service URL** points to a private deployment. |
-| **Model Type** | No | `command-a-03-2025` (shown as `COMMAND_A_03_2025`) | `command-a-plus-05-2026`, `command-a-03-2025`, `command-a-reasoning-08-2025`, `command-a-vision-07-2025`, `command-a-translate-08-2025`, `command-r7b-12-2024`, `command-r-plus-08-2024`, `command-r-08-2024`. Any other Cohere model ID is also accepted as a string. See Cohere's [model list](https://docs.cohere.com/v2/docs/models). |
+| **Model Type** | Yes | - | `command-a-plus-05-2026`, `command-a-03-2025`, `command-a-reasoning-08-2025`, `command-a-vision-07-2025`, `command-a-translate-08-2025`, `command-r7b-12-2024`, `command-r-plus-08-2024`, `command-r-08-2024`. Any other Cohere model ID is also accepted as a string. See Cohere's [model list](https://docs.cohere.com/v2/docs/models). |
 
 The provider-specific inline fields, and the standard inline fields whose defaults differ for Cohere:
 
