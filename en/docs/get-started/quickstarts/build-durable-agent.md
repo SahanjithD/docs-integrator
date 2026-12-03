@@ -2,8 +2,8 @@
 sidebar_position: 7
 title: "Build a Claim Handling Durable Agent"
 sidebar_label: "Build a Durable Agent"
-description: Build your first durable agent in WSO2 Agent Builder, an AI agent that validates expense claims and pays them only after a Finance reviewer approves.
-keywords: [wso2 agent builder, durable agent, durable workflow, agentic workflow, claim workflow, human in the loop, approval]
+description: Build your first durable agent in Choreo Agent Builder, an AI agent that validates expense claims and pays them only after a Finance reviewer approves.
+keywords: [choreo agent builder, durable agent, durable workflow, agentic workflow, claim workflow, human in the loop, approval]
 slug: /get-started/quickstarts/build-durable-agent
 ---
 
@@ -23,19 +23,19 @@ The durable AI agent receives expense claims, validates them, and pays them out 
 
 ## Prerequisites
 
-A working WSO2 Agent Builder environment.
+A working Choreo Agent Builder environment.
 
 <PrereqCard icon="local" title="Local setup" href="/get-started/setup">
-  Install and launch WSO2 Integrator on your machine.
+  Install and launch Choreo Integrator on your machine.
 </PrereqCard>
-<PrereqCard icon="cloud" title="WSO2 Cloud Account" href="/get-started/setup" cloud>
-  For AI assisted development and WSO2 Cloud deployments.
+<PrereqCard icon="cloud" title="Choreo Cloud Account" href="/get-started/setup" cloud>
+  For AI assisted development and Choreo Cloud deployments.
 </PrereqCard>
 
 Also required:
 
-<PrereqCard icon="ai" title="WSO2 Integrator Copilot" href="/get-started/setup" cloud>
-  Signed in to WSO2 Integrator Copilot (provides the default AI model — no API key needed)
+<PrereqCard icon="ai" title="Choreo Integrator Copilot" href="/get-started/setup" cloud>
+  Signed in to Choreo Integrator Copilot (provides the default AI model — no API key needed)
 </PrereqCard>
 <PrereqCard icon="cloud" title="Docker" href="https://docs.docker.com/engine/install/">
   Docker installed, including Docker Compose. It runs the Temporal server that keeps the workflow's durable record.
@@ -47,9 +47,9 @@ Also required:
 
 ## Step 1: Create the project
 
-1. Open WSO2 Agent Builder. Under **Start Building your Agent**, click **Create**.
+1. Open Choreo Agent Builder. Under **Start Building your Agent**, click **Create**.
 
-   If you're not signed in, click **Sign In** first. The default WSO2 model provider used in this quick start needs you to be signed in before you run the agent.
+   If you're not signed in, click **Sign In** first. The default Choreo model provider used in this quick start needs you to be signed in before you run the agent.
 
 2. Set **Project name** to `ClaimHandling`.
 
@@ -73,10 +73,10 @@ Creating the agent is also where you describe it: the model it thinks with, its 
 
 1. The project opens on the new `ClaimHandler` integration. Under **Or start from scratch**, click **Add Agent**.
 
-2. In the **Add Agent** dialog, select **Create Durable Agent**.
+2. In the **Add Agent** dialog, under **Create New Agent**, select **Durable Agent**.
 
    <ThemedImage
-      alt="The Add Agent dialog with Create Agent, Create Durable Agent, and Create Agent Definition under Create New, with Create Durable Agent highlighted."
+      alt="The Add Agent dialog with Agent and Durable Agent under Create New Agent, with Durable Agent highlighted."
       sources={{
          light: useBaseUrl('/img/get-started/build-durable-agent/add-agent-dialog-v1.0.png'),
          dark: useBaseUrl('/img/get-started/build-durable-agent/add-agent-dialog-v1.0.png'),
@@ -85,7 +85,7 @@ Creating the agent is also where you describe it: the model it thinks with, its 
 
 3. Set **Name** to `claimAgent`.
 
-4. Leave **Model** on **Default WSO2 Model Provider**.
+4. Leave **Model** on **Default Choreo Model Provider**.
 
 5. Set **Role** to `Expense claim assistant`.
 
@@ -96,14 +96,14 @@ Creating the agent is also where you describe it: the model it thinks with, its 
    ```
 
    <ThemedImage
-      alt="The Create Durable Agent form with Name set to claimAgent, Model set to Default WSO2 Model Provider, Role set to Expense claim assistant, and the Instructions filled in."
+      alt="The Create Durable Agent form with Name set to claimAgent, Model set to Default Choreo Model Provider, Role set to Expense claim assistant, and the Instructions filled in."
       sources={{
          light: useBaseUrl('/img/get-started/build-durable-agent/create-durable-agent-form-1-v1.0.png'),
          dark: useBaseUrl('/img/get-started/build-durable-agent/create-durable-agent-form-1-v1.0.png'),
       }}
    />
 
-7. **Input Data Type** is the structured payload each run starts with. Create the claim record here: click the field, select **Create New Type**, and on the **Create from scratch** tab keep **Kind** as **Record**, set **Name** to `ExpenseClaim`, then click **+** next to **Fields** and add:
+7. **Input Data Type** is the structured payload each run starts with, so create the claim record it will hold: in the Explorer, next to **Types**, click **Add Type**. On the **Create from scratch** tab, keep **Kind** as **Record**, set **Name** to `ExpenseClaim`, then click **+** next to **Fields** and add:
 
    | Field     | Type      |
    |-----------|-----------|
@@ -120,7 +120,9 @@ Creating the agent is also where you describe it: the model it thinks with, its 
       }}
    />
 
-9. Click **Create Agent**.
+9. Back on the **Create Durable Agent** form, click the **Input Data Type** field and select the `ExpenseClaim` type from the suggestions.
+
+10. Click **Create Agent**.
 
    <ThemedImage
       alt="The Create Durable Agent form with Input Data Type set to ExpenseClaim and the Create Agent button highlighted."
@@ -324,7 +326,7 @@ docker compose up
 
 Leave the containers running for the rest of this guide.
 
-To check that WSO2 Agent Builder can reach it, select **ClaimHandler** in the breadcrumb to open the integration overview, and in the right panel, under **Management**, expand **Workflow Management**. It reads **Workflow runtime reachable at localhost:7233.**
+To check that Choreo Agent Builder can reach it, select **ClaimHandler** in the breadcrumb to open the integration overview, and in the right panel, under **Management**, expand **Workflow Management**. It reads **Workflow runtime reachable at localhost:7233.**
 
 <ThemedImage
    alt="The ClaimHandler overview with Workflow Management expanded, reading Workflow runtime reachable at localhost:7233."
